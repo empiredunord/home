@@ -16,12 +16,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Pin server host key
+        env:
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          [ -n "$KNOWN_HOSTS" ] || { echo "DEPLOY_KNOWN_HOSTS secret is empty"; exit 1; }
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/deploy_known_hosts"
+
       - name: ssh deploy
         uses: easingthemes/ssh-deploy@v6.0.1
         with:
           SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           REMOTE_HOST: ${{ secrets.DEPLOY_HOST }}
           REMOTE_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_CMD_ARGS: -o StrictHostKeyChecking=yes, -o UserKnownHostsFile=${{ runner.temp }}/deploy_known_hosts
           SOURCE: ./
           TARGET: ${{ vars.DEPLOY_TARGET }}
           ARGS: -rlgoDzvc -i --delete
