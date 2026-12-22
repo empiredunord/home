@@ -66,7 +66,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  padding: 12px var(--gutter);
+  padding: 24px var(--gutter);
 }
 
 .brand img {
@@ -81,6 +81,10 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 30px;
+}
+
+.menu {
+  column-gap: 20px;
 }
 
 /* Avoids a stray gap while the menu has no items */
@@ -98,13 +102,41 @@ a {
   color: var(--accent);
 }
 
-@media (max-width: 400px) {
+.social {
+  display: flex;
+  align-items: center;
+}
+
+.social a {
+  display: block;
+  padding: 10px;
+  color: #9a9a9a;
+  transition: color 0.2s;
+}
+
+.social a:hover {
+  color: var(--accent);
+}
+
+.social svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media (max-width: 540px) {
   .header {
     column-gap: 12px;
   }
 
+  /* Shrinks only on the narrowest phones, to stay on one row with the button */
   .brand img {
-    height: 32px;
+    height: min(10.3vw, 40px);
+  }
+
+  .social {
+    display: none;
   }
 }
 
@@ -118,16 +150,16 @@ a {
 .hero h1 {
   color: var(--title);
   font-family: 'Instrument Sans', 'Inter', sans-serif;
-  font-size: min(8.4vw, 72px);
+  font-size: min(8.4vw, 58px);
   font-weight: 600;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   line-height: 1.15;
   white-space: nowrap;
 }
 
 .hero p {
   max-width: 640px;
-  margin: clamp(14px, 1.6vw, 22px) auto clamp(32px, 3.4vw, 48px);
+  margin: clamp(14px, 1.6vw, 22px) auto 0;
   font-size: clamp(17px, 1.4vw, 20px);
   line-height: 1.5;
   text-wrap: balance;
@@ -136,7 +168,12 @@ a {
 /* Carousel */
 
 .carousel {
-  --slide: min(76vw, 940px);
+  /* The active slide fills the container, or leaves room for its neighbours
+     to show on narrower screens. cqw excludes the scrollbar. */
+  --slide: min(82cqw, var(--container));
+  /* Relative to the slide, so the tilt looks the same at every size */
+  --perspective: calc(var(--slide) * 1.45);
+  container-type: inline-size;
   padding: 16px 0 72px;
 }
 
@@ -146,7 +183,7 @@ a {
 
 .slides {
   display: flex;
-  gap: clamp(20px, 5vw, 80px);
+  gap: clamp(14px, 3.5cqw, 56px);
   /* Side padding lets the first and last slides reach the centre;
      vertical padding keeps the shadows from being clipped. */
   padding: 48px calc((100% - var(--slide)) / 2) 72px;
@@ -176,18 +213,20 @@ a {
   object-fit: cover;
   border-radius: clamp(8px, 1.2vw, 16px);
   box-shadow: 0 16px 48px rgba(26, 26, 26, 0.16);
-  transform: perspective(1600px) rotateY(0deg);
+  transform: translateX(0) perspective(var(--perspective)) rotateY(0deg) scale(1);
   transition: transform 0.5s ease;
 }
 
-/* Inactive slides turn towards the centre. The image is rotated rather than
-   the slide itself, so scroll snapping isn't affected. */
+/* Inactive slides turn towards the centre and shrink to at most 980px
+   (980 / 1100 of the active slide, see --container). translateX closes the gap this leaves.
+   The image is transformed rather than the slide itself, so scroll snapping
+   isn't affected. */
 .slide.is-before img {
-  transform: perspective(1600px) rotateY(14deg);
+  transform: translateX(9.7%) perspective(var(--perspective)) rotateY(14deg) scale(0.8909);
 }
 
 .slide.is-after img {
-  transform: perspective(1600px) rotateY(-14deg);
+  transform: translateX(-9.7%) perspective(var(--perspective)) rotateY(-14deg) scale(0.8909);
 }
 
 @media (prefers-reduced-motion: reduce) {
