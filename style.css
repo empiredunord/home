@@ -263,6 +263,17 @@ a {
   }
 }
 
+/* Phone screenshots (see <source> in the markup), sized to fit a phone's screen */
+@media (max-width: 720px) {
+  .carousel {
+    --slide: min(66cqw, 300px);
+  }
+
+  .slide img {
+    aspect-ratio: 380 / 720;
+  }
+}
+
 /* Blurs and fades everything on either side of the active slide */
 .blurred-card {
   position: absolute;
