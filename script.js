@@ -41,3 +41,57 @@ track.addEventListener('scroll', () => {
 // Start on the second slide so there is one visible on each side.
 update(current);
 goTo(current, 'instant');
+
+// Title: types and erases the last word, one word every 4 seconds.
+const typedText = document.querySelector('.typed-text');
+const words = ['Software', 'Web', 'Apps', 'AI'];
+const TYPE_MS = 500;
+const ERASE_MS = 500;
+const PAUSE_MS = 500;
+const HOLD_MS = 2500;
+
+// Each step is timed from the previous step's due time, so that timer delays
+// don't add up. After a long gap (e.g. a background tab) it starts afresh.
+let dueTime;
+
+function wait(ms) {
+  const now = performance.now();
+  if (now - dueTime > 1000) dueTime = now;
+  dueTime += ms;
+  return new Promise((resolve) => setTimeout(resolve, dueTime - now));
+}
+
+async function typeWord(word) {
+  typedText.classList.add('is-typing');
+  for (let length = 1; length <= word.length; length++) {
+    await wait(TYPE_MS / word.length);
+    typedText.textContent = word.slice(0, length);
+  }
+  typedText.classList.remove('is-typing');
+}
+
+async function eraseWord(word) {
+  typedText.classList.add('is-typing');
+  for (let length = word.length - 1; length >= 0; length--) {
+    await wait(ERASE_MS / word.length);
+    typedText.textContent = word.slice(0, length);
+  }
+  typedText.classList.remove('is-typing');
+}
+
+async function animateTitle() {
+  dueTime = performance.now();
+  await wait(1000);
+  typedText.classList.add('has-cursor');
+
+  for (let i = 0; ; i = (i + 1) % words.length) {
+    await wait(HOLD_MS);
+    await eraseWord(words[i]);
+    await wait(PAUSE_MS);
+    await typeWord(words[(i + 1) % words.length]);
+  }
+}
+
+if (!reducedMotion.matches) {
+  window.addEventListener('load', animateTitle);
+}

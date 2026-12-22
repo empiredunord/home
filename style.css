@@ -164,6 +164,22 @@ a {
   white-space: nowrap;
 }
 
+/* Out of the flow, so only the text itself is centred */
+.typed-text.has-cursor::after {
+  content: '_';
+  position: absolute;
+  animation: blink 1s step-end infinite;
+}
+
+/* The cursor stays solid while characters are changing */
+.typed-text.is-typing::after {
+  animation: none;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
 .hero p {
   max-width: 640px;
   margin: clamp(14px, 1.6vw, 22px) auto 0;
