@@ -1,97 +1,283 @@
+:root {
+  --title: #1a1a1a;
+  --text: #696969;
+  --accent: #e76600;
+  --accent-hover: #d86000;
+  --container: 1100px;
+  --gutter: max(20px, calc((100% - var(--container)) / 2));
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
-  width: 100%;
-  height: 100%;
-}
-
 body {
   background: #fff;
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--title);
+  outline-offset: 3px;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+}
+
+.button-small {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px var(--gutter);
+}
+
+.brand img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+.menu,
+.menu-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 30px;
+}
+
+/* Avoids a stray gap while the menu has no items */
+.menu-list:not(:has(li)) {
+  display: none;
+}
+
+.menu-list a {
+  color: var(--title);
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.menu-list a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 400px) {
+  .header {
+    column-gap: 12px;
+  }
+
+  .brand img {
+    height: 32px;
+  }
+}
+
+/* Hero */
+
+.hero {
+  padding: clamp(56px, 7vw, 100px) var(--gutter) 0;
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--title);
+  font-family: 'Instrument Sans', 'Inter', sans-serif;
+  font-size: min(8.4vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.hero p {
+  max-width: 640px;
+  margin: clamp(14px, 1.6vw, 22px) auto clamp(32px, 3.4vw, 48px);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* Carousel */
+
+.carousel {
+  --slide: min(76vw, 940px);
+  padding: 16px 0 72px;
+}
+
+.stage {
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  gap: clamp(20px, 5vw, 80px);
+  /* Side padding lets the first and last slides reach the centre;
+     vertical padding keeps the shadows from being clipped. */
+  padding: 48px calc((100% - var(--slide)) / 2) 72px;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slides::-webkit-scrollbar {
+  display: none;
+}
+
+.slides:focus-visible {
+  outline-offset: -3px;
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 980;
+  object-fit: cover;
+  border-radius: clamp(8px, 1.2vw, 16px);
+  box-shadow: 0 16px 48px rgba(26, 26, 26, 0.16);
+  transform: perspective(1600px) rotateY(0deg);
+  transition: transform 0.5s ease;
+}
+
+/* Inactive slides turn towards the centre. The image is rotated rather than
+   the slide itself, so scroll snapping isn't affected. */
+.slide.is-before img {
+  transform: perspective(1600px) rotateY(14deg);
+}
+
+.slide.is-after img {
+  transform: perspective(1600px) rotateY(-14deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide img {
+    transition: none;
+  }
+}
+
+/* Blurs and fades everything on either side of the active slide */
+.blurred-card {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 10;
+  width: calc((100% - var(--slide)) / 2);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7));
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(270deg, #000 50%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.blurred-card.is-left {
+  inset: 0 auto 0 0;
+  background-image: linear-gradient(270deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7));
+  -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 50%, transparent 100%);
+}
+
+.controls {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-#preloader {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border: 4px solid black;
-  border-bottom-color: transparent;
-  border-radius: 50%;
-  display: none;
-  box-sizing: border-box;
-  animation: rotation 1s linear infinite;
-}
-
-#preloader.visible {
-  display: inline-block;
-}
-
-@keyframes rotation {
-  0%   { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@media (min-width: 840px) {
-  #preloader {
-    width: 80px;
-    height: 80px;
-    margin: -40px 0 0 -40px;
-    border-width: 8px;
-  }
-}
-
-#brand {
-  display: flex;
-  align-items: center;
   gap: 16px;
-  padding-right: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 2s;
 }
 
-#brand.visible {
-  opacity: 1;
-  pointer-events: auto;
+.arrow,
+.dot {
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
-#brand img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  flex-shrink: 0;
+.arrow {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 50%;
+  color: var(--title);
+  transition: background-color 0.2s;
 }
 
-#brand h1 {
-  font-family: 'Oswald', monospace;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 1;
-  color: #000;
-  text-transform: uppercase;
+.arrow:hover:not(:disabled) {
+  background: #f2f2f2;
 }
 
-@media (min-width: 840px) {
-  #brand {
-    gap: 32px;
-    padding-right: 16px;
-  }
+.arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
 
-  #brand img {
-    width: 180px;
-    height: 180px;
-  }
+.arrow svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-  #brand h1 {
-    font-size: 72px;
-  }
+.dots {
+  display: flex;
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+}
+
+.dot::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  transition: background-color 0.2s;
+}
+
+.dot[aria-current='true']::before {
+  background: var(--accent);
 }

@@ -18,17 +18,62 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="preloader"></div>
+    <header class="header">
+      <a href="/" class="brand">
+        <img src="logo.svg" alt="Empire du Nord" width="503" height="97" />
+      </a>
 
-    <div id="brand">
-      <img src="logo.png" alt="Empire du Nord logo" id="logo" />
-      <h1>Empire du Nord</h1>
-    </div>
+      <nav class="menu" aria-label="Main">
+        <ul class="menu-list">
+          <!-- <li><a href="#">Menu item</a></li> -->
+        </ul>
+        <a href="#" class="button button-small">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>White Label Software</h1>
+        <p>
+          We’re an indie team of product designers, engineers and marketers. For years, we’ve built
+          custom solutions for clients around the world. Let’s build yours.
+        </p>
+        <a href="#" class="button">Book a Call</a>
+      </section>
+
+      <section class="carousel" aria-roledescription="carousel" aria-label="Product screenshots">
+        <div class="stage">
+          <ul class="slides" tabindex="0">
+            <li class="slide">
+              <img src="images/slide-1.webp" width="1440" height="980" alt="Good Life Dacha website with a booking form" draggable="false" />
+            </li>
+            <li class="slide">
+              <img src="images/slide-2.webp" width="1440" height="980" alt="Olonho Market online jewelry store" draggable="false" />
+            </li>
+            <li class="slide">
+              <img src="images/slide-3.webp" width="1440" height="980" alt="JJ Media Fox Studio photography website" draggable="false" />
+            </li>
+          </ul>
+          <div class="blurred-card is-left"></div>
+          <div class="blurred-card"></div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="arrow" data-step="-1" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <div class="dots"></div>
+          <button type="button" class="arrow" data-step="1" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>
