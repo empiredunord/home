@@ -1,30 +1,14 @@
 const track = document.querySelector('.slides');
 const slides = [...track.children];
-const dotsContainer = document.querySelector('.dots');
-const arrows = [...document.querySelectorAll('.arrow')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let current = Math.min(1, slides.length - 1);
 
-const dots = slides.map((_, index) => {
-  const dot = document.createElement('button');
-  dot.type = 'button';
-  dot.className = 'dot';
-  dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-  dot.addEventListener('click', () => goTo(index));
-  dotsContainer.append(dot);
-  return dot;
-});
-
 function update(index) {
   current = index;
-  dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
   slides.forEach((slide, i) => {
     slide.classList.toggle('is-before', i < index);
     slide.classList.toggle('is-after', i > index);
-  });
-  arrows.forEach((arrow) => {
-    arrow.disabled = !slides[index + Number(arrow.dataset.step)];
   });
 }
 
@@ -37,10 +21,6 @@ function goTo(index, behavior = reducedMotion.matches ? 'instant' : 'smooth') {
 function slideStep() {
   return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
 }
-
-arrows.forEach((arrow) => {
-  arrow.addEventListener('click', () => goTo(current + Number(arrow.dataset.step)));
-});
 
 slides.forEach((slide, index) => {
   slide.addEventListener('click', () => goTo(index));

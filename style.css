@@ -125,6 +125,13 @@ a {
   fill: currentColor;
 }
 
+/* Below this the menu no longer fits on one row with the logo */
+@media (max-width: 720px) {
+  .menu-list {
+    display: none;
+  }
+}
+
 @media (max-width: 540px) {
   .header {
     column-gap: 12px;
@@ -150,7 +157,7 @@ a {
 .hero h1 {
   color: var(--title);
   font-family: 'Instrument Sans', 'Inter', sans-serif;
-  font-size: min(8.4vw, 58px);
+  font-size: min(8.4vw, 56px);
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1.15;
@@ -205,6 +212,11 @@ a {
   scroll-snap-align: center;
 }
 
+.slide.is-before,
+.slide.is-after {
+  cursor: pointer;
+}
+
 .slide img {
   display: block;
   width: 100%;
@@ -254,69 +266,4 @@ a {
   background-image: linear-gradient(270deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7));
   -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 100%);
   mask-image: linear-gradient(90deg, #000 50%, transparent 100%);
-}
-
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.arrow,
-.dot {
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.arrow {
-  width: 44px;
-  height: 44px;
-  padding: 11px;
-  border-radius: 50%;
-  color: var(--title);
-  transition: background-color 0.2s;
-}
-
-.arrow:hover:not(:disabled) {
-  background: #f2f2f2;
-}
-
-.arrow:disabled {
-  opacity: 0.25;
-  cursor: default;
-}
-
-.arrow svg {
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.dots {
-  display: flex;
-}
-
-.dot {
-  width: 24px;
-  height: 24px;
-  padding: 8px;
-}
-
-.dot::before {
-  content: '';
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #d0d0d0;
-  transition: background-color 0.2s;
-}
-
-.dot[aria-current='true']::before {
-  background: var(--accent);
 }
