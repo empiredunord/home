@@ -44,7 +44,7 @@ goTo(current, 'instant');
 
 // Title: types and erases the last word, one word every 4 seconds.
 const typedText = document.querySelector('.typed-text');
-const words = ['Software', 'Web', 'Apps', 'AI'];
+const words = ['Software', 'Web', 'Apps', 'AI', 'VR'];
 const TYPE_MS = 500;
 const ERASE_MS = 500;
 const PAUSE_MS = 500;
