@@ -2,7 +2,8 @@ const track = document.querySelector('.slides');
 const slides = [...track.children];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let current = Math.min(1, slides.length - 1);
+const initial = 2;
+let current = Math.min(initial, slides.length - 1);
 
 function update(index) {
   current = index;
@@ -44,7 +45,7 @@ goTo(current, 'instant');
 
 // Title: types and erases the last word, one word every 4 seconds.
 const typedText = document.querySelector('.typed-text');
-const words = ['Software', 'Web', 'Apps', 'AI', 'VR'];
+const words = ['Software', 'Web', 'Apps', 'VR', 'AI'];
 const TYPE_MS = 500;
 const ERASE_MS = 500;
 const PAUSE_MS = 500;
